@@ -88,9 +88,13 @@ jobs:
       - name: Hitung versi
         id: version
         run: |
-          version_line=$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}')
+          version_line=$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}' | tr -d '\r\n')
           name="${version_line%%+*}"
           base="${version_line##*+}"
+          if ! [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || ! [[ "$base" =~ ^[0-9]+$ ]]; then
+            echo "::error::Format version di pubspec.yaml tidak valid: '$version_line' (harus X.Y.Z+N)"
+            exit 1
+          fi
           # Build number iOS harus unik per versi; turunan pubspec + run number
           # membuat setiap build baru selalu lebih tinggi dari sebelumnya.
           build=$((base + GITHUB_RUN_NUMBER))
@@ -100,7 +104,7 @@ jobs:
 
       - name: Generate konfigurasi Xcode (pod install + SPM)
         run: |
-          flutter build ios --release --config-only \
+          flutter build ios --release --config-only --no-codesign \
             --build-name=${{ steps.version.outputs.name }} \
             --build-number=${{ steps.version.outputs.build }}
 
