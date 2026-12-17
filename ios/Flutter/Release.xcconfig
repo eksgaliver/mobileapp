@@ -1,2 +1,7 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
 #include "Generated.xcconfig"
+
+// CI archive memakai identity distribusi sehingga Xcode meminta profil App Store
+// (cloud signing tidak butuh device terdaftar). Diterapkan lewat xcconfig agar
+// hanya target Runner yang terpengaruh, bukan target SPM/CocoaPods plugin.
+CODE_SIGN_IDENTITY = Apple Distribution
