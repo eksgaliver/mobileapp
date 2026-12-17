@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_blank" name="shell-type">
+<title>Aura Corp - S.T.A.R.S Enterprise Login</title>
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        background-color: #f6f8fc;
+      }
+      body {
+        overscroll-behavior: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 16px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 16px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0071e3",
+            "primary-hover": "#0077ed",
+            "primary-focus": "#005bb5",
+            background: "#f6f8fc",
+            surface: "#ffffff",
+            "on-surface": "#0f172a",
+            "on-surface-variant": "#475569",
+            outline: "#cbd5e1"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          },
+          boxShadow: {
+            'macos-card': '0 20px 48px -12px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(255, 255, 255, 0.9) inset',
+            'macos-btn': '0 8px 24px -4px rgba(0, 113, 227, 0.38), 0 1px 1px 0 rgba(255, 255, 255, 0.45) inset',
+            'halo-glow': '0 0 35px 2px rgba(0, 113, 227, 0.22), 0 12px 30px -4px rgba(15, 23, 42, 0.16)'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#f6f8fc] text-slate-900 font-sans relative min-h-screen selection:bg-blue-100 selection:text-blue-900">
+<!-- macOS Sequoia Ambient Dynamic Aura Mesh -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-[20%] -left-[15%] w-[85vw] h-[85vw] rounded-full bg-gradient-to-br from-blue-300/40 via-sky-200/30 to-transparent blur-[110px]"></div>
+<div class="absolute top-[20%] -right-[20%] w-[80vw] h-[80vw] rounded-full bg-gradient-to-bl from-indigo-200/35 via-blue-200/25 to-transparent blur-[120px]"></div>
+<div class="absolute top-[55%] -left-[20%] w-[75vw] h-[75vw] rounded-full bg-cyan-100/40 blur-[130px]"></div>
+<div class="absolute -bottom-[20%] right-[10%] w-[70vw] h-[70vw] rounded-full bg-slate-200/50 blur-[130px]"></div>
+<div class="absolute inset-0 bg-white/45 backdrop-blur-[60px]"></div>
+</div>
+<main class="flex flex-col relative w-full min-h-screen pt-safe pb-safe px-5 sm:px-6">
+<div class="flex flex-col w-full items-center justify-between min-h-[calc(100vh-theme(spacing.8))] py-5 select-none max-w-sm mx-auto">
+<!-- Top Section: Portal Header & Security Enclave Badge -->
+<div class="flex flex-col items-center justify-center w-full relative pt-1 text-center">
+<!-- Zero-Trust Chip Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-slate-200/90 shadow-[0_2px_8px_rgba(15,23,42,0.04)] backdrop-blur-md mb-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+<span class="text-[10px] font-bold font-mono tracking-widest text-slate-700 uppercase">SISTEM TERHUBUNG</span>
+</div>
+<h2 class="text-[22px] sm:text-[23px] font-extrabold text-slate-900 tracking-tight">Portal Otentikasi Pegawai</h2>
+<p class="text-[12px] font-normal text-slate-500 mt-1 leading-relaxed px-2">Akses aman ke seluruh ekosistem layanan kerja S.T.A.R.S Enterprise</p>
+</div>
+<!-- Corporate S.T.A.R.S Logo Section with Refined Frosted Glass Halo -->
+<div class="flex flex-col items-center text-center w-full mt-4">
+<div class="relative group cursor-pointer">
+<!-- Glowing Halo Ring -->
+<div class="absolute -inset-2.5 bg-gradient-to-r from-blue-500/30 via-sky-400/25 to-indigo-500/30 rounded-full blur-xl opacity-80 group-hover:opacity-100 transition duration-500"></div>
+<!-- Outer Glass Disc Frame -->
+<div class="relative w-[92px] h-[92px] rounded-full p-[3px] bg-gradient-to-b from-white via-white/85 to-slate-200/80 shadow-halo-glow flex items-center justify-center backdrop-blur-xl border border-white/60">
+<div class="w-full h-full rounded-full bg-slate-950 ring-1 ring-black/10 flex items-center justify-center relative overflow-hidden">
+<img alt="S.T.A.R.S Emblem" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSD22UbTgIBa0HYdzioU_64D6AVhfnh-ULZpUI1Ijxu5HNqwyAtsRPqYeg023OtWyoJ2zfK1GPqbdIR8ihtNdbBof5MdHnP9zpjKYFOLOOPmwTnt82oekP36GBFY5_pmTAZP2qZrf7ue3lXLMeLe9w9p3x3p_EJfYdXNS6GB8J-HTeBzphTJt5SiZThZedTZPXd3LdepQbFcwXwSz0WAXPu1s1ftZZ4aFFxXBNTvLtnRrhILe1X3E6jg">
+<div class="absolute inset-0 bg-blue-500/10 pointer-events-none mix-blend-screen"></div>
+</div>
+</div>
+<!-- Verified Security Shield Dot Badge -->
+<div class="absolute bottom-0 right-0 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+  <!-- Pulsing ambient glow aura -->
+  <span class="absolute -inset-1 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-70 blur-sm animate-ping pointer-events-none"></span>
+  <span class="absolute -inset-1 rounded-full bg-gradient-to-r from-emerald-500/60 to-cyan-400/60 blur-[3px]"></span>
+  <!-- Multi-layered frosted glass shield pill -->
+  <div class="relative w-7 h-7 rounded-full p-[2px] bg-gradient-to-br from-white via-slate-100 to-emerald-200 shadow-md ring-2 ring-white flex items-center justify-center">
+    <div class="w-full h-full rounded-full bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 flex items-center justify-center shadow-inner relative overflow-hidden">
+      <!-- Top specular highlight reflection -->
+      <div class="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none"></div>
+      <span class="material-symbols-outlined text-[13px] text-white font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+      <!-- Micro status indicator ping dot -->
+      <span class="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-cyan-200 border border-emerald-700 shadow-xs"></span>
+    </div>
+  </div>
+</div>
+</div>
+<div class="mt-3.5 flex flex-col items-center">
+<h1 class="text-[17.5px] font-bold text-slate-900 tracking-tight flex items-center gap-1.5">
+          Masuk dengan Akun S.T.A.R.S
+        </h1>
+<p class="text-[12px] font-normal text-slate-500 mt-1 leading-relaxed px-4">
+          Silakan masukkan ID Karyawan, email resmi, atau ID-STARS Anda beserta kata sandi yang telah terdaftar.
+        </p>
+</div>
+</div>
+<!-- macOS Sequoia Precision Frosted Form Container -->
+<div class="w-full mt-5 space-y-3.5">
+<!-- Input 1: ID Karyawan / Email / ID-stars -->
+<div class="relative group">
+<label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5 ml-3.5" for="employeeIdInput">
+          ID Karyawan / Email / ID-STARS
+        </label>
+<div class="relative w-full h-[52px] rounded-2xl bg-white/85 backdrop-blur-xl border border-slate-200/90 px-4 flex items-center shadow-[0_3px_14px_rgba(15,23,42,0.03),inset_0_1px_1px_rgba(255,255,255,0.95)] transition-all duration-200 group-focus-within:border-primary group-focus-within:ring-4 group-focus-within:ring-primary/15 group-focus-within:bg-white">
+<div class="w-8 h-8 rounded-xl bg-slate-100/80 group-focus-within:bg-blue-50 flex items-center justify-center transition-colors mr-3 shrink-0">
+<span class="material-symbols-outlined text-slate-500 group-focus-within:text-primary text-[19px] transition-colors">badge</span>
+</div>
+<input autocomplete="username" class="w-full bg-transparent border-0 outline-none text-[13.5px] font-medium text-slate-800 placeholder:text-slate-400 p-0 focus:ring-0 tracking-normal" id="employeeIdInput" placeholder="ID Karyawan, Email, atau ID-STARS..." type="text" value="clarissa.vance@auracorp.com">
+</div>
+</div>
+<!-- Input 2: Kata Sandi / Password -->
+<div class="relative group">
+<div class="flex items-center justify-between mb-1.5 px-3.5">
+<label class="text-[11px] font-semibold uppercase tracking-wider text-slate-600" for="passwordInput">
+            Kata Sandi / Password
+          </label>
+<a class="text-[11.5px] font-semibold text-primary hover:text-primary-hover transition-colors" href="#">Lupa Sandi?</a>
+</div>
+<div class="relative w-full h-[52px] rounded-2xl bg-white/85 backdrop-blur-xl border border-slate-200/90 px-4 flex items-center justify-between shadow-[0_3px_14px_rgba(15,23,42,0.03),inset_0_1px_1px_rgba(255,255,255,0.95)] transition-all duration-200 group-focus-within:border-primary group-focus-within:ring-4 group-focus-within:ring-primary/15 group-focus-within:bg-white">
+<div class="flex items-center flex-1 mr-2">
+<div class="w-8 h-8 rounded-xl bg-slate-100/80 group-focus-within:bg-blue-50 flex items-center justify-center transition-colors mr-3 shrink-0">
+<span class="material-symbols-outlined text-slate-500 group-focus-within:text-primary text-[19px] transition-colors">lock</span>
+</div>
+<input autocomplete="current-password" class="w-full bg-transparent border-0 outline-none text-[13.5px] font-medium text-slate-800 placeholder:text-slate-400 p-0 focus:ring-0 tracking-normal" id="passwordInput" placeholder="Masukkan Kata Sandi..." type="password">
+</div>
+<!-- Show/Hide Password Toggle -->
+<button aria-label="Tampilkan atau sembunyikan kata sandi" class="text-slate-400 hover:text-slate-700 w-8 h-8 flex items-center justify-center transition-colors rounded-xl hover:bg-slate-100" id="togglePasswordBtn" type="button">
+<span class="material-symbols-outlined text-[19px]" id="pwdEyeIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Prominent Apple Sequoia Action Button with Reflex Specular Highlights -->
+<button class="relative w-full h-[50px] rounded-2xl bg-gradient-to-b from-[#0077ed] to-[#0066d6] hover:from-[#057df7] hover:to-[#006ee4] active:scale-[0.985] text-white font-semibold text-[14.5px] flex items-center justify-center gap-2 shadow-macos-btn transition-all duration-200 mt-2 overflow-hidden group" id="authSubmitBtn" type="button">
+<!-- Subtle Top Specular Glass Reflection -->
+<div class="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none"></div>
+<span>Masuk ke Sistem</span>
+<span class="material-symbols-outlined text-[19px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
+</button>
+<!-- Quick Enterprise Authentication Options (SSO & Apple ID for Business) -->
+<div class="pt-2">
+<div class="relative flex py-1 items-center">
+<div class="flex-grow border-t border-slate-200/80"></div>
+<span class="flex-shrink mx-3 text-[10.5px] font-semibold text-slate-400 uppercase tracking-wider">Opsi Masuk Cepat</span>
+<div class="flex-grow border-t border-slate-200/80"></div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<!-- Enterprise SSO Button -->
+<button class="h-10 px-3 rounded-xl bg-white/70 hover:bg-white active:bg-slate-100 border border-slate-200/90 shadow-xs flex items-center justify-center gap-1.5 transition-all text-slate-700 hover:text-slate-900 group" type="button">
+<span class="material-symbols-outlined text-[16px] text-blue-600 group-hover:scale-110 transition-transform">hub</span>
+<span class="text-[11.5px] font-medium tracking-tight">Enterprise SSO</span>
+</button>
+<!-- Apple for Business SSO Button -->
+<button class="h-10 px-3 rounded-xl bg-white/70 hover:bg-white active:bg-slate-100 border border-slate-200/90 shadow-xs flex items-center justify-center gap-1.5 transition-all text-slate-700 hover:text-slate-900 group" type="button"><svg class="w-4 h-4 shrink-0 group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"></path><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"></path></svg><span class="text-[11.5px] font-medium tracking-tight">Google Workspace</span></button>
+</div>
+</div>
+</div>
+<!-- Bottom Security & Navigation Footer -->
+<div class="flex flex-col items-center text-center mt-5 space-y-3 max-w-sm px-2">
+<!-- Pulsing Zero-Trust Security Indicator Badge -->
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-slate-200/90 shadow-xs">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="text-[11px] font-medium text-slate-600">
+          Dilindungi oleh Cloudflare Zero-Trust &amp; AuraShield OSI
+        </span>
+</div>
+<!-- Return to Onboarding -->
+<a class="group inline-flex items-center gap-1.5 text-[12.5px] font-medium text-slate-500 hover:text-primary transition-colors py-1 px-3" href="#">
+<span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:-translate-x-1">arrow_back</span>
+<span>Kembali ke Onboarding</span>
+</a>
+</div>
+</div>
+</main>
+<script>
+  (function() {
+    const togglePwdBtn = document.getElementById('togglePasswordBtn');
+    const pwdInput = document.getElementById('passwordInput');
+    const pwdIcon = document.getElementById('pwdEyeIcon');
+    const submitBtn = document.getElementById('authSubmitBtn');
+
+    // Toggle password visibility
+    if (togglePwdBtn && pwdInput && pwdIcon) {
+      togglePwdBtn.addEventListener('click', () => {
+        const isPassword = pwdInput.type === 'password';
+        pwdInput.type = isPassword ? 'text' : 'password';
+        pwdIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    }
+
+    // Quick submit focus fallback
+    if (submitBtn && pwdInput) {
+      submitBtn.addEventListener('click', () => {
+        if (!pwdInput.value.trim()) {
+          pwdInput.focus();
+        }
+      });
+    }
+  })();
+</script>
+
+
+</body></html>

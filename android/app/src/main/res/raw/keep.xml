@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nada notifikasi dipanggil lewat nama dari Dart
+  (RawResourceAndroidNotificationSound('terimado'/'notifikasi')), jadi shrinker
+  menganggapnya tidak terpakai. Keep file ini memaksa keduanya tetap ikut
+  dibundel di APK/AAB rilis.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/terimado,@raw/notifikasi" />

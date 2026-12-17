@@ -1,0 +1,153 @@
+name: iOS Release
+
+# Build IPA bertanda tangan App Store, lalu unggah ke App Store Connect
+# (build langsung tersedia di TestFlight dan bisa dipilih untuk review).
+#
+# Rahasia yang dibutuhkan (Settings > Secrets and variables > Actions):
+#   APPLE_TEAM_ID               Team ID Apple Developer (10 karakter)
+#   ASC_KEY_ID                  Key ID App Store Connect API
+#   ASC_ISSUER_ID               Issuer ID App Store Connect API
+#   ASC_PRIVATE_KEY             Isi file AuthKey_XXXX.p8 (teks penuh)
+#   GOOGLE_SERVICE_INFO_PLIST   base64 dari GoogleService-Info.plist (Firebase iOS)
+# Cara mendapatkannya ada di CI-SETUP.md pada root proyek ini.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Unggah IPA ke App Store Connect setelah build sukses"
+        type: boolean
+        default: true
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build & Upload iOS
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+      GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verifikasi secrets
+        run: |
+          missing=""
+          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY GOOGLE_SERVICE_INFO_PLIST; do
+            if [ -z "$(eval echo \"\$$name\")" ]; then
+              missing="$missing $name"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Secrets belum diisi:$missing — lihat CI-SETUP.md"
+            exit 1
+          fi
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Info toolchain
+        run: |
+          flutter --version
+          xcodebuild -version
+          pod --version
+
+      - name: flutter pub get
+        run: flutter pub get
+
+      - name: Siapkan kunci App Store Connect API
+        run: |
+          key_path="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          mkdir -p "$(dirname "$key_path")"
+          printf '%s' "$ASC_PRIVATE_KEY" > "$key_path"
+          chmod 600 "$key_path"
+
+      - name: Tulis GoogleService-Info.plist
+        run: |
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > ios/Runner/GoogleService-Info.plist
+          plutil -lint ios/Runner/GoogleService-Info.plist
+
+      - name: Hitung versi
+        id: version
+        run: |
+          version_line=$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}')
+          name="${version_line%%+*}"
+          base="${version_line##*+}"
+          # Build number iOS harus unik per versi; turunan pubspec + run number
+          # membuat setiap build baru selalu lebih tinggi dari sebelumnya.
+          build=$((base + GITHUB_RUN_NUMBER))
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "### iOS $name ($build)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate konfigurasi Xcode (pod install + SPM)
+        run: |
+          flutter build ios --release --config-only \
+            --build-name=${{ steps.version.outputs.name }} \
+            --build-number=${{ steps.version.outputs.build }}
+
+      - name: Archive (cloud signing via API key)
+        run: |
+          xcodebuild \
+            -workspace ios/Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/ios/Runner.xcarchive \
+            archive \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic
+
+      - name: Export IPA
+        run: |
+          sed "s/__TEAM_ID__/${APPLE_TEAM_ID}/" ios/ExportOptions.plist > build/ExportOptions.plist
+          xcodebuild \
+            -exportArchive \
+            -archivePath build/ios/Runner.xcarchive \
+            -exportPath build/ios/ipa \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Unggah ke App Store Connect
+        if: ${{ github.event_name == 'push' || inputs.upload }}
+        run: |
+          xcrun altool --upload-app --type ios \
+            --file build/ios/ipa/*.ipa \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Simpan artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-${{ steps.version.outputs.name }}-${{ steps.version.outputs.build }}
+          path: |
+            build/ios/ipa/*.ipa
+            build/ios/Runner.xcarchive/dSYMs/*.dSYM
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "699836903385",
+    "project_id": "stars-a0c80",
+    "storage_bucket": "stars-a0c80.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:699836903385:android:9ed5ad1e48688c472573c8",
+        "android_client_info": {
+          "package_name": "com.stars.raihanrivana"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCowAsL2gVHqWTyaHuqARajrdPcgxuiJp0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

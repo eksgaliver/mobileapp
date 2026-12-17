@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome status-bar icon for the maintenance notice. Android masks the
+     small icon to a silhouette, so it must be a single flat colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2.2 L14.7,8.7 L21.7,9.3 L16.4,13.6 L18.1,20.4 L12,16.6 L5.9,20.4 L7.6,13.6 L2.3,9.3 L9.3,8.7 Z" />
+</vector>

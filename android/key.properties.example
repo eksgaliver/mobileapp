@@ -1,0 +1,15 @@
+# Copy this file to android/key.properties and point it at the keystore that
+# holds the private key for the upload certificate (CN=Sinergi Mobile, O=WMPL, C=ID).
+# The real file is git-ignored; never commit keystores or passwords.
+#
+# The keystore MUST sign with this upload certificate, checked by
+# `gradlew verifyReleaseSigning` and enforced before every bundleRelease:
+#   SHA1   CB:A3:5D:77:17:B8:5F:AE:5C:76:5B:F8:9E:79:04:3C:37:C5:C3:CF
+#   SHA256 B4:85:A1:06:30:44:1F:1C:E1:6A:2E:A0:BF:6A:76:DF:A2:FD:6A:AD:3F:D3:A3:EA:B8:CD:F2:CA:C1:14:BF:86
+#
+# storeFile accepts an absolute path or a path relative to android/app/.
+# JKS and PKCS12 stores are both supported.
+storeFile=../keystore/stars-upload.jks
+storePassword=CHANGE_ME
+keyAlias=stars-upload
+keyPassword=CHANGE_ME

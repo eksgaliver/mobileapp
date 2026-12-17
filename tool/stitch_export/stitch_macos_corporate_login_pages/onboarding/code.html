@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_blank" name="shell-type">
+<title>S.T.A.R.S Enterprise Suite</title>
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        background-color: #faf8fe;
+      }
+      body {
+        overscroll-behavior: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 16px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .animate-radar {
+      animation: radarPulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0071e3",
+            "primary-dark": "#0059b5",
+            "primary-glow": "#38bdf8",
+            "on-primary": "#ffffff",
+            "background": "#faf8fe",
+            "surface": "#ffffff",
+            "surface-dim": "#f1f5f9",
+            "surface-container": "#f8fafc",
+            "on-surface": "#0f172a",
+            "on-surface-variant": "#64748b",
+            "outline": "#e2e8f0"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#faf8fe] text-slate-800 font-sans relative min-h-screen overflow-x-hidden selection:bg-blue-100 selection:text-[#0071e3]">
+<!-- macOS Sequoia Ambient Light Canvas Glows -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-[12%] -left-[10%] w-[90vw] h-[90vw] rounded-full bg-gradient-to-br from-blue-300/35 via-cyan-200/30 to-transparent blur-[120px]"></div>
+<div class="absolute top-[30%] -right-[15%] w-[85vw] h-[85vw] rounded-full bg-gradient-to-bl from-indigo-200/35 via-violet-100/40 to-transparent blur-[130px]"></div>
+<div class="absolute -bottom-[10%] left-[15%] w-[80vw] h-[80vw] rounded-full bg-gradient-to-t from-sky-200/30 via-emerald-100/25 to-transparent blur-[110px]"></div>
+<div class="absolute inset-0 bg-white/40 backdrop-blur-[35px]"></div>
+</div>
+<main class="flex flex-col justify-between relative w-full min-h-screen pt-safe pb-safe px-4 sm:px-6 bg-transparent">
+<!-- Header: Apple macOS Status & Cosmic Stars Branding -->
+<header class="w-full pt-1 flex flex-col items-center text-center">
+<!-- Version Capsule Pill -->
+
+<!-- Title & Cosmic Emblem -->
+<div class="relative z-10 flex flex-col items-center justify-center">
+<span class="text-[11px] font-bold tracking-[0.3em] uppercase text-slate-500 mb-0.5"><br><br>WELCOME TO</span>
+<div class="flex items-center justify-center gap-2">
+<h1 class="text-[34px] sm:text-[38px] font-extrabold tracking-[0.22em] text-slate-900 drop-shadow-[0_4px_16px_rgba(0,113,227,0.12)] pl-[0.22em]">
+          S.T.A.R.S
+        </h1>
+
+</div>
+<p class="text-[11px] font-semibold tracking-[0.32em] uppercase text-slate-500 mt-0.5 pl-[0.32em]">
+        EVERYTHING AT ONCE
+      </p>
+</div>
+<!-- Quick Tab / Pill Switcher (macOS Segmented Control) -->
+
+</header>
+<!-- Carousel Area with Rich Sequoia Mockups -->
+<div class="flex-1 flex flex-col justify-center my-auto py-2 w-full max-w-[380px] mx-auto">
+<!-- Scrollable Track -->
+<div class="flex overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth w-full" id="carouselTrack">
+<!-- SLIDE 1: HRIS & Absensi Pegawai -->
+<div class="min-w-full snap-center flex flex-col items-center px-1 text-center" data-slide="0">
+<!-- Feature Card Container -->
+<div class="relative w-full h-[290px] p-4 rounded-[30px] bg-white/90 backdrop-blur-2xl border border-white/80 shadow-[0_20px_45px_-12px_rgba(0,113,227,0.18)] flex flex-col justify-between text-left transition-all">
+<!-- Top Bar inside Card -->
+<div class="flex items-center justify-between pb-2.5 border-b border-slate-100/90">
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100/80 border border-blue-200/60 flex items-center justify-center text-[#0071e3] shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block font-mono">OKTOBER 2024</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</div>
+<span class="text-[13px] font-bold text-slate-900 leading-tight block">Siklus Kerja Terpadu</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-200/80 flex items-center gap-1 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                99.2% Presisi
+              </span>
+<span class="text-[9px] text-slate-400 mt-0.5 font-medium">Enterprise HRIS</span>
+</div>
+</div>
+<!-- Micro Calendar Shift Grid -->
+<div class="p-2 rounded-2xl bg-slate-50/70 border border-slate-100">
+<div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-400 mb-1">
+<span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center font-mono text-[11px]">
+<div class="h-6 flex items-center justify-center text-slate-400">19</div>
+<div class="h-6 flex items-center justify-center text-slate-400">20</div>
+<div class="h-6 flex items-center justify-center rounded-lg bg-emerald-100/80 text-emerald-800 font-bold">21</div>
+<div class="h-6 flex items-center justify-center rounded-lg bg-emerald-100/80 text-emerald-800 font-bold">22</div>
+<div class="h-6 flex items-center justify-center rounded-lg bg-emerald-100/80 text-emerald-800 font-bold">23</div>
+<div class="h-6 flex items-center justify-center rounded-lg bg-[#0071e3] text-white font-extrabold shadow-md shadow-blue-500/25 ring-2 ring-blue-300">24</div>
+<div class="h-6 flex items-center justify-center text-slate-400">25</div>
+</div>
+</div>
+<!-- Live Biometric Face & Check-in Badge -->
+<div class="p-2.5 rounded-2xl bg-gradient-to-r from-blue-50/80 via-white to-slate-50 border border-blue-100/80 flex items-center justify-between shadow-sm">
+<div class="flex items-center space-x-2.5">
+<div class="relative w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm overflow-hidden">
+<span class="material-symbols-outlined text-[18px]">face_unlock</span>
+<span class="absolute inset-0 bg-white/20 animate-pulse"></span>
+</div>
+<div>
+<p class="text-[12px] font-extrabold text-slate-900 leading-none font-mono">08:45:12 WIB</p>
+<p class="text-[10px] font-medium text-emerald-600 flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[11px]">verified_user</span> Biometric Verified
+                </p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[12px] font-bold text-[#0071e3] font-mono">Shift Pagi</span>
+<span class="text-[9px] text-slate-400 block font-medium">Head Office Jakarta</span>
+</div>
+</div>
+<!-- Apple macOS Floating Capsule Bottom Tag -->
+<div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm flex items-center space-x-1.5 z-10 whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+<span class="text-[11px] font-bold text-slate-700 tracking-tight">Presensi Realtime &amp; Otomatis</span>
+</div>
+</div>
+<!-- Text Description -->
+<div class="space-y-1.5 mt-4">
+<h2 class="text-[22px] font-extrabold text-slate-900 tracking-tight leading-snug">Absensi Harian Pegawai</h2>
+<p class="text-[13px] text-slate-500 leading-relaxed max-w-[310px]">Pencatatan presensi biometrik real-time &amp; sinkronisasi shift kerja multi-kantor terenkripsi.</p>
+</div>
+</div>
+<!-- SLIDE 2: Bridge Driver & Fleet System -->
+<div class="min-w-full snap-center flex flex-col items-center px-1 text-center" data-slide="1">
+<!-- Feature Card Container -->
+<div class="relative w-full h-[290px] p-4 rounded-[30px] bg-white/90 backdrop-blur-2xl border border-white/80 shadow-[0_20px_45px_-12px_rgba(0,113,227,0.18)] flex flex-col justify-between text-left transition-all">
+<!-- Top Bar inside Card -->
+<div class="flex items-center justify-between pb-2.5 border-b border-slate-100/90">
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-50 to-blue-100/80 border border-blue-200/60 flex items-center justify-center text-[#0071e3] shadow-sm">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block font-mono">#FLT-8092 • EN ROUTE</span>
+<span class="text-[13px] font-bold text-slate-900 leading-tight block">Tego Rogers (PK.S.024)</span>
+</div>
+</div>
+<div class="flex flex-col items-end"><span class="text-[9px] text-slate-400 mt-0.5 font-medium font-mono">Tier Platinum • Shift A</span></div>
+</div>
+<!-- Interactive Fleet GPS Telemetry Radar View -->
+<div class="relative p-3 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white overflow-hidden shadow-inner"><div class="absolute inset-0 opacity-15 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:12px_12px]"></div><div class="relative z-10 flex flex-col space-y-2.5"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span><span class="text-[11px] font-bold text-white tracking-tight">Target&nbsp; 6000 Km</span></div><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px] border border-emerald-400/30 font-mono">5844 KM</span></div><div class="space-y-1"><div class="flex justify-between items-center text-[10px] font-mono"><span class="text-slate-300">Progress Pemenuhan</span><span class="text-emerald-400 font-bold">95% Tercapai</span></div><div class="w-full bg-slate-700/60 rounded-full h-2 overflow-hidden p-0.5 border border-slate-600/40"><div class="bg-gradient-to-r from-emerald-400 via-sky-400 to-[#0071e3] h-full rounded-full" style="width: 95%"></div></div></div><div class="flex items-center justify-between pt-1 border-t border-slate-700/60 text-[9.5px] font-mono text-slate-300"><span>Rute Saat Ini : SPD - EUR</span><span class="text-amber-300 font-semibold">Sisa 154 km&nbsp;</span></div></div></div>
+<!-- Bottom Telemetry Status -->
+<div class="p-2 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-between"><div class="flex items-center space-x-2"><span class="text-[11px] font-bold text-slate-800">Tier Supir :&nbsp;</span></div><span class="text-[10px] font-bold text-amber-700 font-mono bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/80 shadow-sm">Gold Grade</span></div>
+<!-- Apple macOS Floating Capsule Bottom Tag -->
+<div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm flex items-center space-x-1.5 z-10 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span class="text-[11px] font-bold text-slate-700 tracking-tight">Target &amp; Insentif Terpenuhi</span></div>
+</div>
+<!-- Text Description -->
+<div class="space-y-1.5 mt-4"><h2 class="text-[22px] font-extrabold text-slate-900 tracking-tight leading-snug">Target &amp; Kinerja Driver</h2><p class="text-[13px] text-slate-500 leading-relaxed max-w-[310px]">Pemantauan Rekapan harian, track record KM dan persentase performance, dan skema insentif performa transparan untuk seluruh mitra driver.</p></div>
+</div>
+<!-- SLIDE 3: Menjangkau Titik Terkecil -->
+<div class="min-w-full snap-center flex flex-col items-center px-1 text-center" data-slide="2"><!-- Feature Card Container -->
+<div class="relative w-full h-[290px] p-4 rounded-[30px] bg-white/90 backdrop-blur-2xl border border-white/80 shadow-[0_20px_45px_-12px_rgba(0,113,227,0.18)] flex flex-col justify-between text-left transition-all">
+<!-- Top Bar inside Card -->
+<div class="flex items-center justify-between pb-2.5 border-b border-slate-100/90">
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100/80 border border-blue-200/60 flex items-center justify-center text-[#0071e3] shadow-sm">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block font-mono">#TK-2048 • HR &amp; OPS</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+</div>
+<span class="text-[13px] font-bold text-slate-900 leading-tight block">Layanan Suara Karyawan</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600 border border-blue-200/80 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-blue-600">verified</span> SLA &lt; 15 Mnt
+</span>
+<span class="text-[9px] text-slate-400 mt-0.5 font-medium">Solusi Inklusif</span>
+</div>
+</div>
+<!-- Ticket Card Body Preview -->
+<div class="p-3 rounded-2xl bg-gradient-to-br from-slate-50/90 via-white to-blue-50/40 border border-slate-200/80 flex flex-col space-y-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-md bg-blue-50 text-[#0071e3] font-bold text-[10px] border border-blue-100/80 font-mono">Kategori: Fasilitas &amp; Bantuan</span>
+<span class="text-[10px] font-semibold text-emerald-600 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Prioritas Otomatis
+</span>
+</div>
+<p class="text-[12px] text-slate-700 leading-snug font-medium">
+“Setiap peran—staf operasional, mitra driver, hingga manajemen—memiliki hak bantuan setara tanpa batasan hierarki.”
+</p>
+<div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[10px] text-slate-500 font-mono">
+<span class="flex items-center gap-1 text-slate-600">
+<span class="material-symbols-outlined text-[13px] text-[#0071e3]">lock</span> Anonim &amp; Terlindungi
+</span>
+<span class="text-[#0071e3] font-bold">Respon Cepat 24/7</span>
+</div>
+</div>
+<!-- Quick Action Capsule Inside Card -->
+<div class="p-2 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[15px] text-[#0071e3]">confirmation_number</span>
+<span class="text-[11px] font-semibold text-slate-700">Kirim Aspirasi &amp; Tiket Sekali Klik</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-[#0071e3]">arrow_forward</span>
+</div>
+<!-- Apple macOS Floating Capsule Bottom Tag -->
+<div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm flex items-center space-x-1.5 z-10 whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+<span class="text-[11px] font-bold text-slate-700 tracking-tight">Bantuan &amp; Layanan Inklusif</span>
+</div>
+</div>
+<!-- Text Description -->
+<div class="space-y-1.5 mt-4">
+<h2 class="text-[22px] font-extrabold text-slate-900 tracking-tight leading-snug">Akses Layanan Tanpa Batas Posisi</h2>
+<p class="text-[13px] text-slate-500 leading-relaxed max-w-[310px]">Menjangkau setiap insan di seluruh lini operasional untuk bantuan cepat, pendampingan, dan keterbukaan tanpa hambatan hierarki.</p>
+</div></div>
+</div>
+<!-- macOS Interactive Pagination Pill -->
+<div class="flex items-center justify-center space-x-2 pt-4">
+<button aria-label="Slide 1" class="indicator-dot h-2 rounded-full transition-all duration-300 w-2 bg-slate-300" onclick="goToSlide(0)"></button>
+<button aria-label="Slide 2" class="indicator-dot h-2 rounded-full transition-all duration-300 hover:bg-slate-400 w-6 bg-[#0071e3]" onclick="goToSlide(1)"></button>
+<button aria-label="Slide 3" class="indicator-dot h-2 rounded-full transition-all duration-300 hover:bg-slate-400 w-2 bg-slate-300" onclick="goToSlide(2)"></button>
+</div>
+</div>
+<!-- Bottom Actions: Apple Pro Interface CTA -->
+<footer class="flex flex-col items-center w-full pb-2 pt-1 space-y-3">
+<!-- Primary CTA Button with Apple Pro Specular Highlight -->
+<button class="group relative w-full h-[52px] rounded-full bg-gradient-to-r from-[#0071e3] via-[#0077ed] to-[#0059b5] hover:brightness-105 active:scale-[0.985] text-white font-semibold text-[15px] flex items-center justify-center shadow-[0_12px_28px_-6px_rgba(0,113,227,0.45)] transition-all duration-200 overflow-hidden" id="ctaBtn">
+<!-- Apple Glass Edge Glow -->
+<span class="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-black/10 pointer-events-none"></span>
+<div class="relative flex items-center space-x-2 font-medium">
+<span class="tracking-tight font-bold text-white text-[15px]">Mulai Masuk &amp; Aktivasi Sesi</span>
+<span class="material-symbols-outlined text-[19px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
+</div>
+</button>
+<!-- Secondary Apple Ecosystem Link -->
+<a class="text-[12.5px] font-semibold text-slate-500 hover:text-[#0071e3] active:text-[#0059b5] transition-colors flex items-center space-x-1.5 py-0.5" href="#ecosystem">
+<span>Pelajari Sistem Ekosistem</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</footer>
+</main>
+<script>
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.indicator-dot');
+    const tabBtns = [
+      document.getElementById('tab-btn-0'),
+      document.getElementById('tab-btn-1'),
+      document.getElementById('tab-btn-2')
+    ];
+
+    function updateIndicators(index) {
+      dots.forEach((dot, i) => {
+        if (i === index) {
+          dot.classList.remove('w-2', 'bg-slate-300');
+          dot.classList.add('w-6', 'bg-[#0071e3]');
+        } else {
+          dot.classList.remove('w-6', 'bg-[#0071e3]');
+          dot.classList.add('w-2', 'bg-slate-300');
+        }
+      });
+
+      // Update Top Tabs styling
+      tabBtns.forEach((btn, i) => {
+        if (!btn) return;
+        if (i === index) {
+          btn.className = "flex-1 py-1.5 rounded-xl transition-all duration-200 text-white bg-[#0071e3] shadow-[0_2px_8px_rgba(0,113,227,0.25)] flex items-center justify-center gap-1";
+        } else {
+          btn.className = "flex-1 py-1.5 rounded-xl transition-all duration-200 text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1";
+        }
+      });
+    }
+
+    function goToSlide(index) {
+      if (!track) return;
+      const width = track.clientWidth;
+      track.scrollTo({
+        left: width * index,
+        behavior: 'smooth'
+      });
+      updateIndicators(index);
+    }
+
+    if (track) {
+      track.addEventListener('scroll', () => {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        updateIndicators(index);
+      }, { passive: true });
+    }
+
+    // Micro-interaction for CTA button
+    const ctaBtn = document.getElementById('ctaBtn');
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', () => {
+        ctaBtn.classList.add('scale-[0.98]');
+        setTimeout(() => ctaBtn.classList.remove('scale-[0.98]'), 150);
+      });
+    }
+</script>
+
+
+</body></html>
