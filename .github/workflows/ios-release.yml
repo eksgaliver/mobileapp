@@ -40,6 +40,10 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
       GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+      BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+      P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+      PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+      IOS_PROFILE_NAME: "S.T.A.R.S App Store CI"
 
     steps:
       - name: Checkout
@@ -48,7 +52,7 @@ jobs:
       - name: Verifikasi secrets
         run: |
           missing=""
-          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY GOOGLE_SERVICE_INFO_PLIST; do
+          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY GOOGLE_SERVICE_INFO_PLIST BUILD_CERTIFICATE_BASE64 P12_PASSWORD PROVISIONING_PROFILE_BASE64; do
             if [ -z "$(eval echo \"\$$name\")" ]; then
               missing="$missing $name"
             fi
@@ -87,6 +91,32 @@ jobs:
           printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > ios/Runner/GoogleService-Info.plist
           plutil -lint ios/Runner/GoogleService-Info.plist
 
+      - name: Pasang sertifikat distribusi
+        run: |
+          cert_path="$RUNNER_TEMP/distribution.p12"
+          printf '%s' "$BUILD_CERTIFICATE_BASE64" | base64 --decode > "$cert_path"
+          keychain="$RUNNER_TEMP/app-signing.keychain-db"
+          keychain_password="$(uuidgen)"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$cert_path" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$keychain_password" "$keychain"
+          security list-keychain -d user -s "$keychain" login.keychain-db
+          security find-identity -v -p codesigning
+
+      - name: Pasang provisioning profile
+        run: |
+          profile_dir="$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$profile_dir"
+          printf '%s' "$PROVISIONING_PROFILE_BASE64" | base64 --decode > "$profile_dir/stars_appstore.mobileprovision"
+          ls -la "$profile_dir"
+
+      - name: Terapkan nama profile ke Release.xcconfig
+        run: |
+          sed -i '' "s|__PROFILE_NAME__|${IOS_PROFILE_NAME}|" ios/Flutter/Release.xcconfig
+          grep PROVISIONING_PROFILE_SPECIFIER ios/Flutter/Release.xcconfig
+
       - name: Hitung versi
         id: version
         run: |
@@ -124,8 +154,7 @@ jobs:
             -authenticationKeyPath "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID"
 
       - name: Export IPA
         run: |
