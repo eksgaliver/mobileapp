@@ -173,10 +173,19 @@ jobs:
       - name: Unggah ke App Store Connect
         if: ${{ github.event_name == 'push' || inputs.upload }}
         run: |
+          upload_log="$RUNNER_TEMP/altool.log"
+          set +e
           xcrun altool --upload-app --type ios \
             --file build/ios/ipa/*.ipa \
             --apiKey "$ASC_KEY_ID" \
-            --apiIssuer "$ASC_ISSUER_ID"
+            --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee "$upload_log"
+          status=${PIPESTATUS[0]}
+          set -e
+          # altool kadang exit 0 walau validasi Apple gagal; validasi manual.
+          if [ "$status" -ne 0 ] || grep -qE "UPLOAD FAILED|ERROR:" "$upload_log"; then
+            echo "::error::Upload ke App Store Connect gagal (lihat log altool di atas)"
+            exit 1
+          fi
 
       - name: Simpan artifact
         if: always()
