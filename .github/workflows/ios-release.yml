@@ -32,7 +32,7 @@ concurrency:
 jobs:
   build:
     name: Build & Upload iOS
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 60
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -66,7 +66,9 @@ jobs:
 
       - name: Info toolchain
         run: |
-          flutter --version
+          # Pilih Xcode terbaru yang terpasang di image (sort -V: Xcode_26 > Xcode_16).
+          latest_xcode=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$latest_xcode" ]; then sudo xcode-select -s "$latest_xcode"; fi
           xcodebuild -version
           pod --version
 
