@@ -25,15 +25,14 @@ Yang **tidak bisa dibuat otomatis** (butuh akun Apple/Firebase/GitHub Anda) — 
 1. Buka https://developer.apple.com/account → **Membership details**.
 2. Catat **Team ID** (10 karakter, misal `A1B2C3D4E5`).
 
-### A2. App Store Connect API Key (untuk signing + upload otomatis)
+### A2. App Store Connect API Key (untuk upload otomatis)
 1. Buka https://appstoreconnect.apple.com → **Users and Access** → tab **Integrations**
    (bagian **App Store Connect API**) → tombol **+**.
-2. Name: `stars-ci`, Access/Role: **Admin** (atau App Manager).
+2. Name: `stars-ci`, Access/Role: **Admin**.
+   Role Admin wajib — pembuatan **certificate & provisioning profile** ditolak (403)
+   untuk key dengan role lebih rendah, dan upload `altool` butuh Admin/App Manager.
 3. **Download** file `AuthKey_XXXXXXXXXX.p8` — file ini **hanya bisa diunduh sekali**.
 4. Catat **Key ID** (10 karakter) dan **Issuer ID** (UUID, di atas daftar keys).
-
-> Ini pengganti certificate & provisioning profile manual: Xcode di CI memakai
-> *cloud signing* untuk membuat/memperbarui sertifikat distribusi otomatis.
 
 ### A3. App ID & capability Push
 1. https://developer.apple.com/account → **Identifiers** → cari `com.stars.raihanrivana`.
@@ -85,10 +84,18 @@ Lalu buka **Settings → Secrets and variables → Actions → New repository se
 | Secret | Isi |
 | --- | --- |
 | `APPLE_TEAM_ID` | Team ID dari A1 |
-| `ASC_KEY_ID` | Key ID dari A2 |
+| `ASC_KEY_ID` | Key ID dari A2 (key role **Admin**) |
 | `ASC_ISSUER_ID` | Issuer ID dari A2 |
-| `ASC_PRIVATE_KEY` | Isi teks penuh file `AuthKey_XXXXXXXXXX.p8` (dari `-----BEGIN PRIVATE KEY-----` sampai akhir) |
+| `ASC_PRIVATE_KEY` | Isi teks penuh file `AuthKey_XXXXXXXXXX.p8` |
 | `GOOGLE_SERVICE_INFO_PLIST` | base64 dari GoogleService-Info.plist |
+| `BUILD_CERTIFICATE_BASE64` | base64 dari `stars_ci_dist.p12` (Apple Distribution) |
+| `P12_PASSWORD` | password `.p12` |
+| `PROVISIONING_PROFILE_BASE64` | base64 dari `stars_appstore.mobileprovision` |
+
+Signing memakai **manual signing**: workflow memasang `.p12` ke keychain temporer dan
+profile ke `~/Library/MobileDevice/Provisioning Profiles`, lalu `Release.xcconfig`
+mengisi `PROVISIONING_PROFILE_SPECIFIER` dengan nama profile **`S.T.A.R.S App Store CI`**.
+Artifact cert/profile tersimpan lokal di `cert/` (jangan di-commit; masa berlaku cert s.d. Des 2027).
 
 Membuat nilai base64 (di Mac):
 
@@ -153,6 +160,10 @@ deskripsi menegaskan produk B2B multi-perusahaan yang bisa dipakai perusahaan ma
 | `Pod install` gagal menyebut deployment target | Ada plugin baru yang butuh > iOS 16 — naikkan bersama: `ios/Podfile`, pbxproj (3 tempat), `AppFrameworkInfo.plist`. |
 | Build number ditolak `already used` | Jalankan ulang workflow (run number naik otomatis) atau naikkan angka `+x` di `pubspec.yaml`. |
 | `altool` tidak ditemukan (Xcode baru) | Ganti langkah upload dengan fastlane `pilot`/Transporter; jalankan `xcrun altool --help` di runner untuk memastikan. |
+| `has conflicting provisioning settings` | `CODE_SIGN_STYLE` di `project.pbxproj` target Runner harus `Manual` (nilai pbxproj mengalahkan xcconfig). Lihat commit c7e36f4. |
+| `requires a provisioning profile with the Push Notifications feature` saat export | `ExportOptions.plist` wajib memuat `provisioningProfiles` (map bundle ID → nama profile). |
+| `Invalid large app icon ... alpha channel` | Ikon App Store tidak boleh transparan; ratakan semua PNG `AppIcon.appiconset` ke RGB tanpa alpha. |
+| `The job was not acquired by Runner` | Kapasitas runner GitHub sedang penuh — bukan error kode; dispatch ulang. |
 
 ## Catatan penting
 
