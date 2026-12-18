@@ -158,7 +158,8 @@ jobs:
 
       - name: Export IPA
         run: |
-          sed "s/__TEAM_ID__/${APPLE_TEAM_ID}/" ios/ExportOptions.plist > build/ExportOptions.plist
+          sed -e "s/__TEAM_ID__/${APPLE_TEAM_ID}/" -e "s/__PROFILE_NAME__/${IOS_PROFILE_NAME}/" \
+            ios/ExportOptions.plist > build/ExportOptions.plist
           xcodebuild \
             -exportArchive \
             -archivePath build/ios/Runner.xcarchive \

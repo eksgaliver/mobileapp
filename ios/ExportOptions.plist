@@ -12,6 +12,11 @@
 	<string>manual</string>
 	<key>signingCertificate</key>
 	<string>Apple Distribution</string>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>com.stars.raihanrivana</key>
+		<string>__PROFILE_NAME__</string>
+	</dict>
 	<key>teamID</key>
 	<string>__TEAM_ID__</string>
 	<key>manageAppVersionAndBuildNumber</key>
