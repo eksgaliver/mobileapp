@@ -1,5 +1,8 @@
 import Flutter
 import UIKit
+// Modul firebase_messaging di-resolve via Swift Package Manager (Flutter SPM),
+// jadi pakai module import, bukan #import di bridging header.
+import firebase_messaging
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
