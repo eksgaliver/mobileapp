@@ -57,3 +57,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Rekaman video review (tidak untuk repo)
+*.mp4
+*.MP4

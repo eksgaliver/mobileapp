@@ -40,6 +40,8 @@
 	<string>S.T.A.R.S menggunakan kamera untuk foto selfie dan timestamp absensi.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>S.T.A.R.S memeriksa apakah Anda berada di radius titik absensi shift.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>S.T.A.R.S memakai lokasi Anda, termasuk saat aplikasi di latar belakang, untuk linimasa perjalanan kerja dan verifikasi titik absensi shift.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>S.T.A.R.S menyimpan foto absensi sebagai bukti kehadiran.</string>
 	<key>UIBackgroundModes</key>
