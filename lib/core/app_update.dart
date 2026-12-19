@@ -32,7 +32,7 @@ class AppUpdateState {
   bool get hasUpdate => status == AppUpdateStatus.available;
 
   String get currentLabel => versionName.isEmpty
-      ? (versionCode == 0 ? '—' : 'build $versionCode')
+      ? (versionCode == 0 ? 'versi terbaru' : 'build $versionCode')
       : '$versionName ($versionCode)';
 
   String get availableLabel =>

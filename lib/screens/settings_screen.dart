@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 
 import '../core/app_identity.dart';
 import '../core/api_config.dart';
@@ -497,16 +498,20 @@ class _SettingsScreenState extends State<SettingsScreen>
     );
   }
 
-  /// Teks baris "Versi aplikasi" sesuai hasil cek Play Store.
+  /// Nama toko aplikasi sesuai platform (iOS: App Store, Android: Play Store).
+  String get _storeName =>
+      defaultTargetPlatform == TargetPlatform.iOS ? 'App Store' : 'Play Store';
+
+  /// Teks baris "Versi aplikasi" sesuai hasil cek toko aplikasi.
   String _updateSubtitle(AppUpdateState update) => switch (update.status) {
-    AppUpdateStatus.checking => 'Memeriksa Play Store…',
+    AppUpdateStatus.checking => 'Memeriksa $_storeName…',
     AppUpdateStatus.available =>
       'Versi ${update.availableLabel} tersedia · ketuk untuk memperbarui',
-    AppUpdateStatus.downloading => 'Update sedang diunduh Play Store',
+    AppUpdateStatus.downloading => 'Update sedang diunduh $_storeName',
     AppUpdateStatus.upToDate =>
       'Instal ${update.currentLabel} · sudah versi terbaru',
     AppUpdateStatus.unavailable =>
-      'Instal ${update.currentLabel} · cek manual lewat Play Store',
+      'Instal ${update.currentLabel} · cek manual lewat $_storeName',
     AppUpdateStatus.error =>
       'Instal ${update.currentLabel} · gagal memeriksa pembaruan',
     AppUpdateStatus.unknown => 'Instal ${update.currentLabel}',
@@ -533,8 +538,8 @@ class _SettingsScreenState extends State<SettingsScreen>
       color: StarsPalette.present,
       dense: true,
     ),
-    AppUpdateStatus.unavailable => const StatusBadge(
-      label: 'Play',
+    AppUpdateStatus.unavailable => StatusBadge(
+      label: defaultTargetPlatform == TargetPlatform.iOS ? 'App' : 'Play',
       color: StarsPalette.inkFaint,
       dense: true,
     ),
